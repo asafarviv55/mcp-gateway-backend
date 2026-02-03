@@ -1,0 +1,79 @@
+export enum MembershipRole {
+  OWNER = 'OWNER',
+  ADMIN = 'ADMIN',
+  OPERATOR = 'OPERATOR',
+  VIEWER = 'VIEWER',
+}
+
+export enum ConnectionType {
+  DEMO_LOCAL = 'DEMO_LOCAL',
+  HTTP_JSONRPC = 'HTTP_JSONRPC',
+  SSE = 'SSE',
+}
+
+export enum PolicyEffect {
+  ALLOW = 'ALLOW',
+  DENY = 'DENY',
+  REQUIRE_APPROVAL = 'REQUIRE_APPROVAL',
+}
+
+export enum PolicyScope {
+  TENANT = 'TENANT',
+  PROJECT = 'PROJECT',
+}
+
+export enum ApprovalStatus {
+  PENDING = 'PENDING',
+  APPROVED = 'APPROVED',
+  REJECTED = 'REJECTED',
+  EXPIRED = 'EXPIRED',
+}
+
+export enum ApprovalDecisionType {
+  APPROVED = 'APPROVED',
+  REJECTED = 'REJECTED',
+}
+
+export enum ToolCallStatus {
+  PENDING = 'PENDING',
+  RUNNING = 'RUNNING',
+  COMPLETED = 'COMPLETED',
+  FAILED = 'FAILED',
+  WAITING_APPROVAL = 'WAITING_APPROVAL',
+}
+
+export enum AuditAction {
+  AUTH_LOGIN = 'AUTH_LOGIN',
+  AUTH_LOGOUT = 'AUTH_LOGOUT',
+  CONNECTION_CREATE = 'CONNECTION_CREATE',
+  CONNECTION_UPDATE = 'CONNECTION_UPDATE',
+  CONNECTION_DELETE = 'CONNECTION_DELETE',
+  CONNECTION_DISCOVER = 'CONNECTION_DISCOVER',
+  TOOL_INVOKE = 'TOOL_INVOKE',
+  TOOL_INVOKE_DENIED = 'TOOL_INVOKE_DENIED',
+  TOOL_INVOKE_PENDING_APPROVAL = 'TOOL_INVOKE_PENDING_APPROVAL',
+  APPROVAL_APPROVE = 'APPROVAL_APPROVE',
+  APPROVAL_REJECT = 'APPROVAL_REJECT',
+  POLICY_CREATE = 'POLICY_CREATE',
+  POLICY_UPDATE = 'POLICY_UPDATE',
+  POLICY_DELETE = 'POLICY_DELETE',
+  APIKEY_CREATE = 'APIKEY_CREATE',
+  APIKEY_REVOKE = 'APIKEY_REVOKE',
+  PROJECT_CREATE = 'PROJECT_CREATE',
+  PROJECT_UPDATE = 'PROJECT_UPDATE',
+  PROJECT_DELETE = 'PROJECT_DELETE',
+}
+
+export const ROLE_HIERARCHY: Record<MembershipRole, number> = {
+  [MembershipRole.OWNER]: 4,
+  [MembershipRole.ADMIN]: 3,
+  [MembershipRole.OPERATOR]: 2,
+  [MembershipRole.VIEWER]: 1,
+};
+
+export function hasRole(
+  userRole: MembershipRole,
+  requiredRole: MembershipRole,
+): boolean {
+  return ROLE_HIERARCHY[userRole] >= ROLE_HIERARCHY[requiredRole];
+}
